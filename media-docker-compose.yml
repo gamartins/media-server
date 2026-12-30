@@ -1,0 +1,18 @@
+services:
+  yt-dlp:
+    container_name: yt-dlp
+    build:
+      context: .
+      dockerfile: Dockerfile.yt-dlp
+    restart: unless-stopped
+    user: '1000:1000'
+    volumes:
+      - ./config/yt-dlp:/config
+      - ./library:/library
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          yt-dlp --config-locations /config/yt-dlp.conf
+          sleep 3600
+        done

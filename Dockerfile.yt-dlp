@@ -1,0 +1,15 @@
+FROM denoland/deno:bin AS deno
+
+FROM python:3.12-slim
+
+COPY --from=deno /deno /usr/local/bin/deno
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python -m pip install --no-cache-dir --upgrade "yt-dlp[default]"
+
