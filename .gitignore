@@ -1,1 +1,3 @@
 ./library/youtube/*
+./config/yt-dlp/download_history.txt
+./config/yt-dlp/urls.txt
