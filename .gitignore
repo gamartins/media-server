@@ -1,3 +1,10 @@
-./library/youtube/*
-./config/yt-dlp/download_history.txt
-./config/yt-dlp/urls.txt
+# Media files
+library/**/*
+
+# yt-dlp
+config/yt-dlp/download_history.txt
+config/yt-dlp/urls.txt
+
+# Jellyfin
+config/jellyfin/
+config/jellyfin-cache/
