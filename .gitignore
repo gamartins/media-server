@@ -3,7 +3,7 @@ library/**/*
 
 # yt-dlp
 config/yt-dlp/download_history.txt
-config/yt-dlp/urls.txt
+config/yt-dlp/urls
 
 # Jellyfin
 config/jellyfin/
