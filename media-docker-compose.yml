@@ -59,6 +59,7 @@ services:
       - |
         while true; do
           set -- \
+            -t sleep \
             --batch-file /config/urls \
             --download-archive /config/download_history.txt \
             --dateafter "$$YTDLP_DATE_AFTER" \
