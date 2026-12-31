@@ -1,5 +1,26 @@
 # Media server
 
+## Route media containers through NordVPN
+
+The services in `media-docker-compose.yml` share Gluetun's NordVPN OpenVPN
+network connection. Before starting them, copy `.env.example` to `.env` and
+fill in the OpenVPN service credentials from your Nord Account (these are not
+your regular account login credentials):
+
+```sh
+cp .env.example .env
+```
+
+`.env` is ignored by Git and must not be committed. Jellyfin remains available
+from the LAN on port 8096, published by Gluetun. This does not provide inbound
+access through NordVPN's VPN exit.
+
+Every new application service added to `media-docker-compose.yml` must set
+`network_mode: "service:gluetun"` and depend on Gluetun with
+`condition: service_healthy` so its traffic also uses the VPN. Publish
+application ports on the `gluetun` service, not on services sharing its
+network namespace.
+
 ## Using yt-dlp
 
 The `yt-dlp` service reads download URLs from `config/yt-dlp/urls`, one URL per line. If the file does not exist, copy the reference template:

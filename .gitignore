@@ -8,3 +8,6 @@ config/yt-dlp/urls
 # Jellyfin
 config/jellyfin/
 config/jellyfin-cache/
+
+# NordVPN credentials
+.env
