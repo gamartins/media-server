@@ -15,6 +15,12 @@ services:
       OPENVPN_USER: ${NORDVPN_OPENVPN_USER}
       OPENVPN_PASSWORD: ${NORDVPN_OPENVPN_PASSWORD}
       FIREWALL_INPUT_PORTS: 8096
+    healthcheck:
+      test: ["CMD", "/gluetun-entrypoint", "healthcheck"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 2m
     restart: unless-stopped
 
   jellyfin:
