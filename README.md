@@ -21,15 +21,35 @@ Every new application service added to `media-docker-compose.yml` must set
 application ports on the `gluetun` service, not on services sharing its
 network namespace.
 
+## Host storage
+
+The media services use bind mounts under `/srv/media-server` on the Docker
+host. Before deploying, create/populate the required paths there, including
+`/srv/media-server/config/yt-dlp/urls`. No yt-dlp config file is required.
+The options below can be overridden with Compose environment variables; when
+unset, the defaults shown are used.
+
 ## Using yt-dlp
 
-The `yt-dlp` service reads download URLs from `config/yt-dlp/urls`, one URL per line. If the file does not exist, copy the reference template:
-
-```sh
-cp config/yt-dlp/urls.exemple config/yt-dlp/urls
-```
+The `yt-dlp` service reads download URLs from
+`/srv/media-server/config/yt-dlp/urls`, one URL per line. Create this file on
+the Docker host, optionally by copying the repository's
+`config/yt-dlp/urls.exemple` template there.
 
 Add the video or playlist URLs you want to download to `urls`. Lines beginning with `#`, `;` or `]` are treated as comments and ignored.
+
+The optional yt-dlp environment variables and their defaults are:
+
+| Variable | Default |
+| --- | --- |
+| `YTDLP_DATE_AFTER` | `20261201` |
+| `YTDLP_PLAYLIST_END` | `30` |
+| `YTDLP_DURATION_MIN` | `180` seconds |
+| `YTDLP_DURATION_MAX` | `10800` seconds |
+| `YTDLP_OUTPUT_TEMPLATE` | `/library/youtube/%(uploader)s/%(title)s [%(id)s].%(ext)s` |
+
+The duration bounds are combined with the existing live/upcoming video filters.
+Thumbnail writing and marking videos as watched are always enabled.
 
 Start the container from the repository root:
 
