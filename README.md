@@ -24,8 +24,8 @@ network namespace.
 ## Host storage
 
 The media services use bind mounts under `/srv/media-server` on the Docker
-host. Before deploying, create/populate the required paths there, including
-`/srv/media-server/config/yt-dlp/urls`. No yt-dlp config file is required.
+host. Before deploying, create/populate the required path
+`/srv/media-server/config/yt-dlp/urls`.
 The options below can be overridden with Compose environment variables; when
 unset, the defaults shown are used.
 
@@ -70,3 +70,17 @@ Follow the container output with:
 ```sh
 docker compose -f media-docker-compose.yml logs -f yt-dlp
 ```
+
+## Using sdm for music
+
+The `sdm` service keeps the CLI available for manual downloads. Run a download,
+choosing the folder name in the output path:
+
+```sh
+docker compose -f media-docker-compose.yml exec sdm sdm download "https://album-url" --output "/library/Artist - Year - Album"
+```
+
+This stores the album under
+`/srv/media-server/library/music/Artist - Year - Album` on the Docker host.
+Use `docker compose -f media-docker-compose.yml exec sdm sdm sync "/library/Artist - Year - Album"`
+to update an existing download.

@@ -71,3 +71,17 @@ services:
           yt-dlp "$$@"
           sleep 3600
         done
+
+  sdm:
+    container_name: sdm
+    build:
+      context: .
+      dockerfile: Dockerfile.sdm
+    restart: unless-stopped
+    volumes:
+      - /srv/media-server/library/music:/library
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    command: ["sleep", "infinity"]
